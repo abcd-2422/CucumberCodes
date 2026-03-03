@@ -1,0 +1,21 @@
+package utilis;
+
+import java.util.Iterator;
+import java.util.Set;
+
+import org.openqa.selenium.WebDriver;
+
+public class GenaricUtils {
+	public WebDriver driver;
+	public GenaricUtils(WebDriver driver) {
+		this.driver = driver;
+	}
+	public void switchToChildWindow() {
+		Set<String> windows = driver.getWindowHandles();
+		Iterator<String> it = windows.iterator();
+		String parent = it.next();
+		String child = it.next();
+		driver.switchTo().window(child);
+	}
+
+}
